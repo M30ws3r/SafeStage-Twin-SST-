@@ -1,0 +1,42 @@
+# SafeStage Twin 공개 정적 데모 → GitHub Pages 배포
+# - 배포 직전에 테스트를 통과해야 하고, 데모 데이터는 저장소의 엔진 코드로 다시 계산한다(결과 수기 편집 없음).
+# - 비밀값(secrets)을 쓰지 않는다. 배포 대상은 site/ 폴더뿐(서버 코드·DB·키 미포함).
+# - 최초 1회: 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 지정.
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node scripts/build-static-demo-v2.js   # v2: 지하철 실데이터 보정 모델 (data/derived 사용)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SafeStage Twin — 공연장 사전 안전검증</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <strong>SafeStage Twin</strong>
+        <small>공공데이터 융합 디지털 트윈 · 공연장 사전 안전검증 (프로토타입)</small>
+      </div>
+    </div>
+    <div class="who">
+      <span id="roleBadge" class="badge">시민(공개)</span>
+      <button id="btnLogin" type="button">로그인</button>
+      <button id="btnLogout" type="button" hidden>로그아웃</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left" aria-label="분석 패널">
+      <section id="publicCard" class="card">
+        <h2>시민 안내 <span class="tag">공개 정보</span></h2>
+        <div id="publicBody" class="muted">불러오는 중…</div>
+      </section>
+
+      <section id="opCard" class="card" hidden>
+        <h2>행사 운영계획 검증</h2>
+        <label>행사 <select id="eventSelect"></select></label>
+        <div class="row">
+          <button id="btnAnalyze" type="button" class="primary">사전 안전검증 실행</button>
+          <span id="busy" class="muted" hidden>몬테카를로 분석 중…</span>
+        </div>
+        <div id="resultBox" hidden>
+          <div class="compare">
+            <div class="kpi" id="kpiBase"></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="kpi" id="kpiImp"></div>
+          </div>
+          <h3>병목 구간 (현재 계획)</h3>
+          <ol id="bottlenecks" class="list"></ol>
+          <h3>엔진이 찾은 개선 조치</h3>
+          <ol id="steps" class="list"></ol>
+          <h3>근거 설명 <span class="tag" id="explainSrc"></span></h3>
+          <p id="explainHead" class="strong"></p>
+          <ul id="explainList" class="list"></ul>
+          <h3>데이터 상태</h3>
+          <ul id="flags" class="list flags"></ul>
+          <p id="disclaimer" class="disclaimer"></p>
+        </div>
+      </section>
+
+      <section id="officerCard" class="card" hidden>
+        <h2>안전관리 담당자 <span class="tag warn">권한 필요 정보</span></h2>
+        <div class="row">
+          <button id="btnReproduce" type="button">재현성 검증</button>
+          <button id="btnApprove" type="button">분석 승인(공개 안내 반영)</button>
+        </div>
+        <p id="officerMsg" class="muted"></p>
+        <h3>링크별 상세 (상위 8)</h3>
+        <table class="tbl"><thead><tr><th>구간</th><th>최대밀도 P95</th><th>LOS</th><th>임계 노출(초)</th></tr></thead><tbody id="detailRows"></tbody></table>
+        <h3>격리된 데이터</h3>
+        <ul id="quarantine" class="list"></ul>
+      </section>
+
+      <section id="adminCard" class="card" hidden>
+        <h2>시스템 관리자</h2>
+        <div class="row">
+          <button id="btnIngest" type="button">합성 샘플 데이터 수집</button>
+          <button id="btnAudit" type="button">감사로그 체인 검증</button>
+        </div>
+        <p id="adminMsg" class="muted"></p>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="3D 디지털 트윈">
+      <canvas id="view3d"></canvas>
+      <div class="overlay top">
+        <span class="pill sim">시뮬레이션 결과 · 실제 관측 아님</span>
+        <span class="pill" id="scaleNote">점 1개 ≈ 10명 (시각화용 표본)</span>
+      </div>
+      <div class="legend">
+        <span><i class="dot g"></i>원활 (≤1.08인/㎡)</span>
+        <span><i class="dot y"></i>혼잡 (≤2.17)</span>
+        <span><i class="dot o"></i>위험 (≤4.0)</span>
+        <span><i class="dot r"></i>매우 위험 (&gt;4.0)</span>
+      </div>
+      <div class="overlay bottom" id="playbar" hidden>
+        <div class="seg">
+          <button type="button" id="btnBase" class="on">현재 계획</button>
+          <button type="button" id="btnImp">개선안</button>
+        </div>
+        <button type="button" id="btnPlay">▶ 재생</button>
+        <input type="range" id="timeline" min="0" max="100" value="0" aria-label="시간">
+        <span id="clock">00:00</span>
+      </div>
+      <canvas id="chart" hidden width="420" height="150" aria-label="공연장 내부 잔류 인원 그래프"></canvas>
+    </section>
+  </main>
+
+  <dialog id="loginDlg">
+    <form id="loginForm" method="dialog">
+      <h2>로그인</h2>
+      <label>이메일 <input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>비밀번호 <input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="72"></label>
+      <label>OTP (MFA 사용 시) <input name="otp" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code"></label>
+      <p id="loginErr" class="err" hidden>로그인에 실패했습니다.</p>
+      <div class="row end">
+        <button value="cancel" formnovalidate type="submit">취소</button>
+        <button id="btnDoLogin" class="primary" type="button">로그인</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

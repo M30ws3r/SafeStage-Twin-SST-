@@ -1,0 +1,22 @@
+/* 정적 데모 전용 보조 스타일 (기본 스타일은 app.css — 프로토타입과 동일 파일을 복사해 사용) */
+body { display: flex; flex-direction: column; }
+.demo-banner { background: #3a2f1c; color: #f3d9a4; font-size: 12px; padding: 6px 16px; border-bottom: 1px solid #5b4520; line-height: 1.5; }
+.layout { flex: 1; height: auto; min-height: 0; }
+.small { font-size: 12.5px; line-height: 1.6; }
+.badge.link { text-decoration: none; border: 1px solid var(--accent); }
+.badge.link:hover { background: var(--accent); color: #062a26; }
+.load-err { position: absolute; top: 50%; left: 0; right: 0; text-align: center; color: var(--r); }
+@media (max-width: 900px) {
+  .who .badge:not(.link) { display: none; }
+  body { display: block; }
+}
+.kpi dl { grid-template-columns: 1fr auto; }
+.kpi dt { white-space: nowrap; }
+.kpi dd { white-space: nowrap; }
+@media (max-width: 900px) {
+  .stage { order: -1; }
+  .layout { grid-template-rows: 60vh auto; }
+  .compare { grid-template-columns: 1fr; }
+  .compare .arrow { display: none; }
+}
+@media (max-width: 900px) { .overlay.top .pill:not(.sim) { display: none; } }

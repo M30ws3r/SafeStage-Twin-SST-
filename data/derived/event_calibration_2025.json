@@ -1,0 +1,1016 @@
+{
+ "generatedBy": "scripts/build-event-calibration.js",
+ "sources": [
+  "15164822(오픈API) 한국체육산업개발주식회사_올림픽공원 차량입출차, 공연, 날씨정보 등 연계 데이터 — 문화공공데이터광장 api.kcisa.kr/openapi/API_CPM_009, 2025년 7,803건",
+  "서울교통공사_역별 일별 시간대별 승하차인원 정보 (서울 열린데이터광장 OA-12921, 파일데이터), 2025",
+  "서울교통공사_9호선 2_3단계 역별일별시간대별승하차인원 (서울 열린데이터광장 OA-22441, 파일데이터), 2025",
+  "서울교통공사_1_8호선 개집표기 시설물 현황 (서울 열린데이터광장 OA-13294, 파일데이터)",
+  "서울시 역사마스터 정보 (서울 열린데이터광장 OA-21232)",
+  "서울시 정류장마스터 정보 (서울 열린데이터광장 OA-21231)"
+ ],
+ "dataQuality": {
+  "records": 7803,
+  "titleParsed": 7803,
+  "descriptionFilled": 0,
+  "note": "API 명세·샘플에는 DESCRIPTION 에 주차대수·방문객·기온·강수량·습도가 있으나, 실제 응답 7,803건 모두 DESCRIPTION 이 비어 있음 → 차량 입출차·날씨 값은 이 API 로는 확보 불가(공연명·공연관람객수만 TITLE 에 존재)",
+  "monthlyCoverage": {
+   "2025-01": {
+    "records": 738,
+    "expectedHourly": 744,
+    "coverage": 0.992
+   },
+   "2025-02": {
+    "records": 672,
+    "expectedHourly": 672,
+    "coverage": 1
+   },
+   "2025-03": {
+    "records": 743,
+    "expectedHourly": 744,
+    "coverage": 0.999
+   },
+   "2025-04": {
+    "records": 719,
+    "expectedHourly": 720,
+    "coverage": 0.999
+   },
+   "2025-05": {
+    "records": 743,
+    "expectedHourly": 744,
+    "coverage": 0.999
+   },
+   "2025-06": {
+    "records": 717,
+    "expectedHourly": 720,
+    "coverage": 0.996
+   },
+   "2025-07": {
+    "records": 742,
+    "expectedHourly": 744,
+    "coverage": 0.997
+   },
+   "2025-08": {
+    "records": 737,
+    "expectedHourly": 744,
+    "coverage": 0.991
+   },
+   "2025-09": {
+    "records": 710,
+    "expectedHourly": 720,
+    "coverage": 0.986
+   },
+   "2025-10": {
+    "records": 744,
+    "expectedHourly": 744,
+    "coverage": 1
+   },
+   "2025-11": {
+    "records": 281,
+    "expectedHourly": 720,
+    "coverage": 0.39
+   },
+   "2025-12": {
+    "records": 257,
+    "expectedHourly": 744,
+    "coverage": 0.345
+   }
+  },
+  "lowCoverageMonths": [
+   "2025-11",
+   "2025-12"
+  ]
+ },
+ "eventDays": 136,
+ "matchWithSubwaySurge": {
+  "both": 123,
+  "eventOnly": 13,
+  "surgeOnly": 17,
+  "matchRate": 0.904
+ },
+ "surgeOnlyInLowCoverageMonths": 13,
+ "subwayRatio": {
+  "definition": "지하철 초과승차(20~24시, 올림픽공원·몽촌토성·한성백제·방이) ÷ 공연관람객수(그날 시간별 최대)",
+  "all": {
+   "n": 123,
+   "median": 0.566,
+   "q25": 0.429,
+   "q75": 0.753
+  },
+  "attendance10kPlus": {
+   "n": 88,
+   "median": 0.529,
+   "q25": 0.392,
+   "q75": 0.609
+  }
+ },
+ "eventEndHourDistribution": {
+  "15": 3,
+  "17": 1,
+  "18": 1,
+  "20": 7,
+  "21": 34,
+  "22": 42,
+  "23": 26,
+  "24": 22
+ },
+ "busStopsNear": [
+  {
+   "id": "123000154",
+   "name": "올림픽공원역",
+   "ars": "24244",
+   "lat": 37.5167177922,
+   "lon": 127.1308988886,
+   "x": 299,
+   "z": 272,
+   "dist": 404
+  },
+  {
+   "id": "124000353",
+   "name": "올림픽선수촌아파트",
+   "ars": "24745",
+   "lat": 37.5164463191,
+   "lon": 127.13086206,
+   "x": 295,
+   "z": 302,
+   "dist": 422
+  },
+  {
+   "id": "123000538",
+   "name": "올림픽선수촌아파트",
+   "ars": "24744",
+   "lat": 37.5161644017,
+   "lon": 127.1311811146,
+   "x": 323,
+   "z": 333,
+   "dist": 464
+  },
+  {
+   "id": "123000155",
+   "name": "올림픽공원역",
+   "ars": "24245",
+   "lat": 37.516324269,
+   "lon": 127.1314785378,
+   "x": 350,
+   "z": 315,
+   "dist": 471
+  },
+  {
+   "id": "123000144",
+   "name": "서울체육중.고등학교",
+   "ars": "24234",
+   "lat": 37.5222031515,
+   "lon": 127.1313779815,
+   "x": 341,
+   "z": -338,
+   "dist": 480
+  },
+  {
+   "id": "123000153",
+   "name": "보성중고등학교",
+   "ars": "24243",
+   "lat": 37.5197348402,
+   "lon": 127.1330029301,
+   "x": 484,
+   "z": -64,
+   "dist": 488
+  },
+  {
+   "id": "123000152",
+   "name": "보성중고등학교",
+   "ars": "24242",
+   "lat": 37.5200225221,
+   "lon": 127.1335690395,
+   "x": 534,
+   "z": -96,
+   "dist": 543
+  },
+  {
+   "id": "124000088",
+   "name": "오륜교회앞",
+   "ars": "25188",
+   "lat": 37.5224763077,
+   "lon": 127.1320753742,
+   "x": 402,
+   "z": -369,
+   "dist": 546
+  }
+ ],
+ "days": [
+  {
+   "date": "2025-01-01",
+   "attendance": 2700,
+   "endHour": 21,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-01-04",
+   "attendance": 2700,
+   "endHour": 21,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-01-05",
+   "attendance": 2700,
+   "endHour": 21,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-01-10",
+   "attendance": 9008,
+   "endHour": 23,
+   "subwayExcess": 4171.5
+  },
+  {
+   "date": "2025-01-11",
+   "attendance": 9008,
+   "endHour": 23,
+   "subwayExcess": 3908.5
+  },
+  {
+   "date": "2025-01-12",
+   "attendance": 13588,
+   "endHour": 23,
+   "subwayExcess": 3719.5
+  },
+  {
+   "date": "2025-01-17",
+   "attendance": 5654,
+   "endHour": 24,
+   "subwayExcess": 4043
+  },
+  {
+   "date": "2025-01-18",
+   "attendance": 13454,
+   "endHour": 22,
+   "subwayExcess": 8295
+  },
+  {
+   "date": "2025-01-19",
+   "attendance": 13454,
+   "endHour": 21,
+   "subwayExcess": 7051
+  },
+  {
+   "date": "2025-01-25",
+   "attendance": 14860,
+   "endHour": 22,
+   "subwayExcess": 8068
+  },
+  {
+   "date": "2025-01-26",
+   "attendance": 14860,
+   "endHour": 21,
+   "subwayExcess": 2582
+  },
+  {
+   "date": "2025-01-31",
+   "attendance": 8600,
+   "endHour": 23,
+   "subwayExcess": 6473
+  },
+  {
+   "date": "2025-02-01",
+   "attendance": 8600,
+   "endHour": 21,
+   "subwayExcess": 7447.5
+  },
+  {
+   "date": "2025-02-02",
+   "attendance": 8600,
+   "endHour": 20,
+   "subwayExcess": 7248.5
+  },
+  {
+   "date": "2025-02-07",
+   "attendance": 5152,
+   "endHour": 24,
+   "subwayExcess": 4168.5
+  },
+  {
+   "date": "2025-02-08",
+   "attendance": 14152,
+   "endHour": 23,
+   "subwayExcess": 6962.5
+  },
+  {
+   "date": "2025-02-09",
+   "attendance": 14152,
+   "endHour": 22,
+   "subwayExcess": 7036
+  },
+  {
+   "date": "2025-02-14",
+   "attendance": 10549,
+   "endHour": 24,
+   "subwayExcess": 4410
+  },
+  {
+   "date": "2025-02-15",
+   "attendance": 14699,
+   "endHour": 23,
+   "subwayExcess": 5675.5
+  },
+  {
+   "date": "2025-02-16",
+   "attendance": 14700,
+   "endHour": 22,
+   "subwayExcess": 5434.5
+  },
+  {
+   "date": "2025-02-21",
+   "attendance": 2465,
+   "endHour": 24,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-02-22",
+   "attendance": 11465,
+   "endHour": 22,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-02-23",
+   "attendance": 11465,
+   "endHour": 20,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-02-28",
+   "attendance": 11575,
+   "endHour": 23,
+   "subwayExcess": 9289.5
+  },
+  {
+   "date": "2025-03-01",
+   "attendance": 16153,
+   "endHour": 23,
+   "subwayExcess": 11360.5
+  },
+  {
+   "date": "2025-03-02",
+   "attendance": 11575,
+   "endHour": 21,
+   "subwayExcess": 4154.5
+  },
+  {
+   "date": "2025-03-06",
+   "attendance": 4382,
+   "endHour": 24,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-03-07",
+   "attendance": 9066,
+   "endHour": 24,
+   "subwayExcess": 7384
+  },
+  {
+   "date": "2025-03-08",
+   "attendance": 9066,
+   "endHour": 22,
+   "subwayExcess": 7824.5
+  },
+  {
+   "date": "2025-03-09",
+   "attendance": 9067,
+   "endHour": 21,
+   "subwayExcess": 3367
+  },
+  {
+   "date": "2025-03-15",
+   "attendance": 14950,
+   "endHour": 22,
+   "subwayExcess": 9148
+  },
+  {
+   "date": "2025-03-16",
+   "attendance": 11800,
+   "endHour": 21,
+   "subwayExcess": 6676
+  },
+  {
+   "date": "2025-03-21",
+   "attendance": 5700,
+   "endHour": 24,
+   "subwayExcess": 4346.5
+  },
+  {
+   "date": "2025-03-22",
+   "attendance": 13800,
+   "endHour": 22,
+   "subwayExcess": 9461
+  },
+  {
+   "date": "2025-03-23",
+   "attendance": 13800,
+   "endHour": 21,
+   "subwayExcess": 7170.5
+  },
+  {
+   "date": "2025-03-28",
+   "attendance": 2700,
+   "endHour": 23,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-03-29",
+   "attendance": 5500,
+   "endHour": 22,
+   "subwayExcess": 1961
+  },
+  {
+   "date": "2025-03-30",
+   "attendance": 5500,
+   "endHour": 22,
+   "subwayExcess": 1867
+  },
+  {
+   "date": "2025-04-05",
+   "attendance": 12800,
+   "endHour": 22,
+   "subwayExcess": 7536.5
+  },
+  {
+   "date": "2025-04-06",
+   "attendance": 12800,
+   "endHour": 21,
+   "subwayExcess": 2509.5
+  },
+  {
+   "date": "2025-04-12",
+   "attendance": 11160,
+   "endHour": 22,
+   "subwayExcess": 8608.5
+  },
+  {
+   "date": "2025-04-13",
+   "attendance": 11160,
+   "endHour": 21,
+   "subwayExcess": 2699
+  },
+  {
+   "date": "2025-04-18",
+   "attendance": 6000,
+   "endHour": 23,
+   "subwayExcess": 6541
+  },
+  {
+   "date": "2025-04-19",
+   "attendance": 8900,
+   "endHour": 22,
+   "subwayExcess": 7527
+  },
+  {
+   "date": "2025-04-20",
+   "attendance": 8900,
+   "endHour": 21,
+   "subwayExcess": 7749.5
+  },
+  {
+   "date": "2025-04-26",
+   "attendance": 10000,
+   "endHour": 22,
+   "subwayExcess": 3813.5
+  },
+  {
+   "date": "2025-04-27",
+   "attendance": 10000,
+   "endHour": 21,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-05-02",
+   "attendance": 2500,
+   "endHour": 23,
+   "subwayExcess": 3007.5
+  },
+  {
+   "date": "2025-05-03",
+   "attendance": 16000,
+   "endHour": 22,
+   "subwayExcess": 6857
+  },
+  {
+   "date": "2025-05-04",
+   "attendance": 16000,
+   "endHour": 21,
+   "subwayExcess": 2631.5
+  },
+  {
+   "date": "2025-05-05",
+   "attendance": 2500,
+   "endHour": 21,
+   "subwayExcess": 2323
+  },
+  {
+   "date": "2025-05-09",
+   "attendance": 15200,
+   "endHour": 23,
+   "subwayExcess": 11383
+  },
+  {
+   "date": "2025-05-10",
+   "attendance": 19250,
+   "endHour": 22,
+   "subwayExcess": 11394
+  },
+  {
+   "date": "2025-05-11",
+   "attendance": 19250,
+   "endHour": 21,
+   "subwayExcess": 10861.5
+  },
+  {
+   "date": "2025-05-16",
+   "attendance": 18698,
+   "endHour": 24,
+   "subwayExcess": 10932
+  },
+  {
+   "date": "2025-05-17",
+   "attendance": 22198,
+   "endHour": 24,
+   "subwayExcess": 14133.5
+  },
+  {
+   "date": "2025-05-18",
+   "attendance": 22198,
+   "endHour": 21,
+   "subwayExcess": 10208
+  },
+  {
+   "date": "2025-05-23",
+   "attendance": 12029,
+   "endHour": 24,
+   "subwayExcess": 9003
+  },
+  {
+   "date": "2025-05-24",
+   "attendance": 15613,
+   "endHour": 22,
+   "subwayExcess": 10805.5
+  },
+  {
+   "date": "2025-05-25",
+   "attendance": 15613,
+   "endHour": 21,
+   "subwayExcess": 8839
+  },
+  {
+   "date": "2025-05-30",
+   "attendance": 15000,
+   "endHour": 15,
+   "subwayExcess": 8909.5
+  },
+  {
+   "date": "2025-05-31",
+   "attendance": 15000,
+   "endHour": 15,
+   "subwayExcess": 8023
+  },
+  {
+   "date": "2025-06-01",
+   "attendance": 15000,
+   "endHour": 15,
+   "subwayExcess": 7565.5
+  },
+  {
+   "date": "2025-06-07",
+   "attendance": 16500,
+   "endHour": 22,
+   "subwayExcess": 13143.5
+  },
+  {
+   "date": "2025-06-08",
+   "attendance": 16500,
+   "endHour": 21,
+   "subwayExcess": 5182.5
+  },
+  {
+   "date": "2025-06-14",
+   "attendance": 16500,
+   "endHour": 23,
+   "subwayExcess": 8414
+  },
+  {
+   "date": "2025-06-15",
+   "attendance": 16500,
+   "endHour": 23,
+   "subwayExcess": 7180.5
+  },
+  {
+   "date": "2025-06-20",
+   "attendance": 2800,
+   "endHour": 23,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-06-21",
+   "attendance": 2800,
+   "endHour": 20,
+   "subwayExcess": 4120.5
+  },
+  {
+   "date": "2025-06-22",
+   "attendance": 3200,
+   "endHour": 20,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-06-27",
+   "attendance": 2173,
+   "endHour": 23,
+   "subwayExcess": 2450.5
+  },
+  {
+   "date": "2025-06-28",
+   "attendance": 20173,
+   "endHour": 24,
+   "subwayExcess": 7821.5
+  },
+  {
+   "date": "2025-06-29",
+   "attendance": 20173,
+   "endHour": 24,
+   "subwayExcess": 6596.5
+  },
+  {
+   "date": "2025-07-04",
+   "attendance": 10000,
+   "endHour": 24,
+   "subwayExcess": 8603.5
+  },
+  {
+   "date": "2025-07-05",
+   "attendance": 10000,
+   "endHour": 22,
+   "subwayExcess": 9595.5
+  },
+  {
+   "date": "2025-07-06",
+   "attendance": 10000,
+   "endHour": 20,
+   "subwayExcess": 3924.5
+  },
+  {
+   "date": "2025-07-11",
+   "attendance": 13000,
+   "endHour": 23,
+   "subwayExcess": 4714.5
+  },
+  {
+   "date": "2025-07-12",
+   "attendance": 13000,
+   "endHour": 22,
+   "subwayExcess": 7644.5
+  },
+  {
+   "date": "2025-07-13",
+   "attendance": 13000,
+   "endHour": 21,
+   "subwayExcess": 8233.5
+  },
+  {
+   "date": "2025-07-18",
+   "attendance": 13000,
+   "endHour": 24,
+   "subwayExcess": 6692
+  },
+  {
+   "date": "2025-07-19",
+   "attendance": 13000,
+   "endHour": 22,
+   "subwayExcess": 7347
+  },
+  {
+   "date": "2025-07-20",
+   "attendance": 13000,
+   "endHour": 20,
+   "subwayExcess": 2402.5
+  },
+  {
+   "date": "2025-07-25",
+   "attendance": 12218,
+   "endHour": 24,
+   "subwayExcess": 10253.5
+  },
+  {
+   "date": "2025-07-26",
+   "attendance": 12218,
+   "endHour": 22,
+   "subwayExcess": 9970
+  },
+  {
+   "date": "2025-07-27",
+   "attendance": 12218,
+   "endHour": 21,
+   "subwayExcess": 9876.5
+  },
+  {
+   "date": "2025-08-02",
+   "attendance": 22898,
+   "endHour": 22,
+   "subwayExcess": 7551.5
+  },
+  {
+   "date": "2025-08-03",
+   "attendance": 26398,
+   "endHour": 21,
+   "subwayExcess": 4238
+  },
+  {
+   "date": "2025-08-08",
+   "attendance": 9000,
+   "endHour": 23,
+   "subwayExcess": 5728
+  },
+  {
+   "date": "2025-08-09",
+   "attendance": 14857,
+   "endHour": 22,
+   "subwayExcess": 8089.5
+  },
+  {
+   "date": "2025-08-10",
+   "attendance": 14857,
+   "endHour": 21,
+   "subwayExcess": 8002.5
+  },
+  {
+   "date": "2025-08-15",
+   "attendance": 9600,
+   "endHour": 24,
+   "subwayExcess": 4960
+  },
+  {
+   "date": "2025-08-16",
+   "attendance": 15400,
+   "endHour": 22,
+   "subwayExcess": 8381.5
+  },
+  {
+   "date": "2025-08-17",
+   "attendance": 15400,
+   "endHour": 21,
+   "subwayExcess": 7522.5
+  },
+  {
+   "date": "2025-08-22",
+   "attendance": 6000,
+   "endHour": 24,
+   "subwayExcess": 6090.5
+  },
+  {
+   "date": "2025-08-23",
+   "attendance": 6000,
+   "endHour": 22,
+   "subwayExcess": 7576.5
+  },
+  {
+   "date": "2025-08-24",
+   "attendance": 6000,
+   "endHour": 21,
+   "subwayExcess": 7435.5
+  },
+  {
+   "date": "2025-08-29",
+   "attendance": 9500,
+   "endHour": 24,
+   "subwayExcess": 6915
+  },
+  {
+   "date": "2025-08-30",
+   "attendance": 12200,
+   "endHour": 22,
+   "subwayExcess": 7126.5
+  },
+  {
+   "date": "2025-08-31",
+   "attendance": 12200,
+   "endHour": 21,
+   "subwayExcess": 6152
+  },
+  {
+   "date": "2025-09-06",
+   "attendance": 11334,
+   "endHour": 22,
+   "subwayExcess": 4823
+  },
+  {
+   "date": "2025-09-07",
+   "attendance": 5666,
+   "endHour": 22,
+   "subwayExcess": 2841
+  },
+  {
+   "date": "2025-09-13",
+   "attendance": 17396,
+   "endHour": 22,
+   "subwayExcess": 8859
+  },
+  {
+   "date": "2025-09-14",
+   "attendance": 17396,
+   "endHour": 21,
+   "subwayExcess": 2063
+  },
+  {
+   "date": "2025-09-20",
+   "attendance": 10000,
+   "endHour": 23,
+   "subwayExcess": 5641.5
+  },
+  {
+   "date": "2025-09-21",
+   "attendance": 10000,
+   "endHour": 23,
+   "subwayExcess": 6592.5
+  },
+  {
+   "date": "2025-09-26",
+   "attendance": 4000,
+   "endHour": 23,
+   "subwayExcess": 5352.5
+  },
+  {
+   "date": "2025-09-27",
+   "attendance": 4000,
+   "endHour": 22,
+   "subwayExcess": 6617
+  },
+  {
+   "date": "2025-09-28",
+   "attendance": 4000,
+   "endHour": 20,
+   "subwayExcess": 2430.5
+  },
+  {
+   "date": "2025-10-03",
+   "attendance": 15167,
+   "endHour": 22,
+   "subwayExcess": 7147
+  },
+  {
+   "date": "2025-10-04",
+   "attendance": 12566,
+   "endHour": 22,
+   "subwayExcess": 7242.5
+  },
+  {
+   "date": "2025-10-05",
+   "attendance": 12566,
+   "endHour": 21,
+   "subwayExcess": 7568.5
+  },
+  {
+   "date": "2025-10-10",
+   "attendance": 11427,
+   "endHour": 24,
+   "subwayExcess": 7342
+  },
+  {
+   "date": "2025-10-11",
+   "attendance": 16246,
+   "endHour": 22,
+   "subwayExcess": 8973.5
+  },
+  {
+   "date": "2025-10-12",
+   "attendance": 16246,
+   "endHour": 22,
+   "subwayExcess": 7401.5
+  },
+  {
+   "date": "2025-10-17",
+   "attendance": 2833,
+   "endHour": 23,
+   "subwayExcess": 2305.5
+  },
+  {
+   "date": "2025-10-18",
+   "attendance": 17833,
+   "endHour": 24,
+   "subwayExcess": 11225.5
+  },
+  {
+   "date": "2025-10-19",
+   "attendance": 17834,
+   "endHour": 24,
+   "subwayExcess": 7250.5
+  },
+  {
+   "date": "2025-10-25",
+   "attendance": 2496,
+   "endHour": 22,
+   "subwayExcess": 9442.5
+  },
+  {
+   "date": "2025-10-26",
+   "attendance": 2496,
+   "endHour": 21,
+   "subwayExcess": 8435.5
+  },
+  {
+   "date": "2025-10-31",
+   "attendance": 11000,
+   "endHour": 23,
+   "subwayExcess": 5891.5
+  },
+  {
+   "date": "2025-11-01",
+   "attendance": 13450,
+   "endHour": 22,
+   "subwayExcess": 7838
+  },
+  {
+   "date": "2025-11-02",
+   "attendance": 13450,
+   "endHour": 21,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-11-08",
+   "attendance": 10975,
+   "endHour": 21,
+   "subwayExcess": 7973.5
+  },
+  {
+   "date": "2025-11-09",
+   "attendance": 11899,
+   "endHour": 22,
+   "subwayExcess": 4353.5
+  },
+  {
+   "date": "2025-11-10",
+   "attendance": 10049,
+   "endHour": 23,
+   "subwayExcess": 4713.5
+  },
+  {
+   "date": "2025-11-13",
+   "attendance": 10049,
+   "endHour": 23,
+   "subwayExcess": 5018.5
+  },
+  {
+   "date": "2025-11-15",
+   "attendance": 4091,
+   "endHour": 22,
+   "subwayExcess": 4365.5
+  },
+  {
+   "date": "2025-11-16",
+   "attendance": 14140,
+   "endHour": 17,
+   "subwayExcess": 5250
+  },
+  {
+   "date": "2025-11-23",
+   "attendance": 12600,
+   "endHour": 18,
+   "subwayExcess": 5099
+  },
+  {
+   "date": "2025-12-05",
+   "attendance": 20004,
+   "endHour": 24,
+   "subwayExcess": 7852.5
+  },
+  {
+   "date": "2025-12-06",
+   "attendance": 23004,
+   "endHour": 22,
+   "subwayExcess": 8756
+  },
+  {
+   "date": "2025-12-07",
+   "attendance": 23005,
+   "endHour": 21,
+   "subwayExcess": 7759.5
+  },
+  {
+   "date": "2025-12-12",
+   "attendance": 2700,
+   "endHour": 22,
+   "subwayExcess": 2288.5
+  },
+  {
+   "date": "2025-12-14",
+   "attendance": 23500,
+   "endHour": 21,
+   "subwayExcess": null
+  },
+  {
+   "date": "2025-12-19",
+   "attendance": 20420,
+   "endHour": 23,
+   "subwayExcess": 12445.5
+  },
+  {
+   "date": "2025-12-20",
+   "attendance": 20420,
+   "endHour": 22,
+   "subwayExcess": 12845
+  }
+ ]
+}

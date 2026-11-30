@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="SafeStage Twin — 공연장 디지털 트윈 기반 관객 이동 사전 안전검증 공개 데모 (가상 행사·합성 데이터)">
+  <title>SafeStage Twin — 공개 데모</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="js/demo.js"></script>
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    공개 데모 · 가상 행사의 시뮬레이션 결과입니다(실제 관측값 아님). 공연장 밖 지하철 동선은 2025년 공공데이터 실측값으로 보정했고, 공연장 내부는 개념 모델입니다. 공식 안전 판단을 대신하지 않습니다.
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <strong>SafeStage Twin</strong>
+        <small>공연장 디지털 트윈 · 관객 이동 사전 안전검증 (공개 데모)</small>
+      </div>
+    </div>
+    <div class="who">
+      <a id="repoLink" class="badge link" href="#" hidden rel="noopener noreferrer">소스 코드(GitHub)</a>
+      <span class="badge">2026 한국체육산업개발 공공데이터 활용 경진대회</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left" aria-label="분석 패널">
+      <section class="card">
+        <h2>무엇을 보여 주나요?</h2>
+        <p class="muted small">공연이 끝나고 관객이 한꺼번에 나갈 때, 어느 통로·계단·출입구에 사람이 몰리는지 행사 <b>전에</b> 계산하고, 출입구 개방·폭 조정 같은 <b>운영계획 개선안</b>을 찾아 전/후를 비교합니다.</p>
+        <ol class="list small">
+          <li>시나리오를 고릅니다.</li>
+          <li>오른쪽 3D 화면에서 <b>현재 계획 / 개선안</b>을 바꿔 가며 ▶ 재생합니다.</li>
+          <li>왼쪽에서 위험도·병목 구간·개선 조치를 확인합니다.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>운영계획 시나리오</h2>
+        <label>시나리오 <select id="scenarioSelect" aria-label="시나리오 선택"></select></label>
+        <p id="scenarioNote" class="muted small"></p>
+        <div class="compare">
+          <div class="kpi" id="kpiBase"></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="kpi" id="kpiImp"></div>
+        </div>
+        <h3>병목 구간 (현재 계획)</h3>
+        <ol id="bottlenecks" class="list"></ol>
+        <h3>엔진이 찾은 개선 조치</h3>
+        <ol id="steps" class="list"></ol>
+        <h3>근거 설명 <span class="tag" id="explainSrc"></span></h3>
+        <p id="explainHead" class="strong"></p>
+        <ul id="explainList" class="list"></ul>
+        <h3>데이터 상태</h3>
+        <ul id="flags" class="list flags"></ul>
+        <p id="disclaimer" class="disclaimer"></p>
+      </section>
+
+      <section class="card">
+        <h2>계산 방법 <span class="tag">요약</span></h2>
+        <ul class="list small">
+          <li>보행 흐름 모델(Weidmann 기본도) 기반 네트워크 시뮬레이션</li>
+          <li>관객 반응 시간·경로 선택 등을 바꿔 <b>20회 몬테카를로</b> 반복 → 상위 5% 위험(P95) 기준으로 판정</li>
+          <li>통로 밀도 4.0인/㎡ 초과 구간을 위험으로 판단 (Fruin 서비스수준 참고)</li>
+          <li>개선안: 출입구 개방·유효폭·구역별 출입구 배정을 바꿔 가며 동일 조건으로 재평가, 3% 이상 줄이는 조치만 채택</li>
+          <li>AI는 결과를 <b>설명만</b> 하며 위험도·조치를 바꾸지 않습니다 (데모는 결정적 템플릿 설명)</li>
+        </ul>
+        <p id="metaLine" class="muted small"></p>
+      </section>
+
+      <section class="card">
+        <h2>데모 범위 <span class="tag warn">안내</span></h2>
+        <ul class="list small">
+          <li>이 페이지는 서버 없이 미리 계산된 결과를 보여 주는 <b>정적 데모</b>입니다. 로그인·분석 승인·감사로그·개인정보 암호화 기능은 전체 프로토타입(소스 코드, 로컬 HTTPS 실행)에 있습니다.</li>
+          <li>공연장 형상은 실제 도면이 아닌 <b>개념 모델</b>입니다.</li>
+          <li id="dataRef"></li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="3D 디지털 트윈">
+      <canvas id="view3d"></canvas>
+      <div class="overlay top">
+        <span class="pill sim">시뮬레이션 결과 · 실제 관측 아님</span>
+        <span class="pill">점 1개 ≈ 10명 (시각화용 표본) · 드래그 회전 · 휠 확대</span>
+      </div>
+      <div class="legend">
+        <span><i class="dot g"></i>원활 (≤1.08인/㎡)</span>
+        <span><i class="dot y"></i>혼잡 (≤2.17)</span>
+        <span><i class="dot o"></i>위험 (≤4.0)</span>
+        <span><i class="dot r"></i>매우 위험 (&gt;4.0)</span>
+      </div>
+      <div class="overlay bottom" id="playbar">
+        <div class="seg">
+          <button type="button" id="btnBase" class="on">현재 계획</button>
+          <button type="button" id="btnImp">개선안</button>
+        </div>
+        <button type="button" id="btnPlay">▶ 재생</button>
+        <input type="range" id="timeline" min="0" max="100" value="0" aria-label="시간">
+        <span id="clock">00:00</span>
+      </div>
+      <canvas id="chart" width="420" height="150" aria-label="통로·계단·게이트 체류 인원 그래프"></canvas>
+      <p id="loadErr" class="load-err" hidden>데모 데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+    </section>
+  </main>
+</body>
+</html>

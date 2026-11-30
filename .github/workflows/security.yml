@@ -1,0 +1,91 @@
+# SafeStage Twin 보안 검사 파이프라인
+# - 최소 권한(permissions), 서드파티 액션은 버전 태그 고정. ⚠ 운영 저장소에서는 커밋 SHA 고정으로 전환할 것(SECURITY_LIMITATIONS L-09)
+# - 동적 테스트(ZAP)는 CI 러너 내부에서 띄운 자체 서버(localhost)만 대상으로 한다. 외부 기관 서버 스캔 금지.
+name: security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node scripts/security-check.js
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast:
+    runs-on: ubuntu-latest
+    container: { image: semgrep/semgrep }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: semgrep scan --config p/owasp-top-ten --config p/nodejs --config p/secrets --error --exclude node_modules
+
+  codeql:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, security-events: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: github/codeql-action/init@v3
+        with: { languages: javascript-typescript, queries: security-extended }
+      - uses: github/codeql-action/analyze@v3
+
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts
+      - run: npm audit --omit=dev --audit-level=high
+      - uses: google/osv-scanner-action/osv-scanner-action@v2
+        with: { scan-args: '--lockfile=package-lock.json' }
+      - uses: aquasecurity/trivy-action@0.28.0
+        with: { scan-type: fs, scan-ref: ., severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
+      - name: SBOM (CycloneDX)
+        run: npx --yes @cyclonedx/cyclonedx-npm@4 --omit dev --output-file sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.cdx.json }
+
+  dast:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts && node scripts/gen-dev-cert.js
+      - name: start self-hosted server (localhost only)
+        run: |
+          cp .env.example .env
+          for k in BLIND_INDEX_KEY AUDIT_HMAC_KEY; do sed -i "s#^$k=.*#$k=$(node -e "console.log(require('crypto').randomBytes(32).toString('base64'))")#" .env; done
+          sed -i "s#^DATA_KEYS=.*#DATA_KEYS=v1:$(node -e "console.log(require('crypto').randomBytes(32).toString('base64'))")#" .env
+          nohup npm start > server.log 2>&1 &
+          sleep 3
+      - uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'https://localhost:8443'
+          cmd_options: '-a'
+          allow_issue_writing: false

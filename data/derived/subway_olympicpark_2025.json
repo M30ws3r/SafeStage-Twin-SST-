@@ -1,0 +1,2156 @@
+{
+ "generatedBy": "scripts/build-subway-profile.js",
+ "sources": [
+  "서울교통공사_역별 일별 시간대별 승하차인원 정보 (서울 열린데이터광장 OA-12921, 파일데이터), 2025",
+  "서울교통공사_9호선 2_3단계 역별일별시간대별승하차인원 (서울 열린데이터광장 OA-22441, 파일데이터), 2025",
+  "서울교통공사_1_8호선 개집표기 시설물 현황 (서울 열린데이터광장 OA-13294, 파일데이터)",
+  "서울시 역사마스터 정보 (서울 열린데이터광장 OA-21232)"
+ ],
+ "license": "공공누리 제1유형(출처표시) — 서울특별시, 서울교통공사",
+ "venue": {
+  "lat": 37.51916,
+  "lon": 127.127514,
+  "source": "Wikipedia \"KSPO Dome\" infobox (37.51916, 127.127514)"
+ },
+ "stations": {
+  "O5": {
+   "name": "올림픽공원(한국체대)",
+   "line": "5호선",
+   "code": "2556",
+   "coord": {
+    "lat": 37.516201,
+    "lon": 127.130923,
+    "x": 301,
+    "z": 329,
+    "dist": 446
+   },
+   "gates": {
+    "total": 16,
+    "accessible": 2,
+    "file": "OA-13294_20240325_개집표기_extract.csv"
+   }
+  },
+  "O9": {
+   "name": "올림픽공원(한국체대)",
+   "line": "9호선",
+   "code": "4136",
+   "coord": {
+    "lat": 37.516269,
+    "lon": 127.130288,
+    "x": 245,
+    "z": 321,
+    "dist": 404
+   },
+   "gates": null
+  },
+  "M8": {
+   "name": "몽촌토성(평화의문)",
+   "line": "8호선",
+   "code": "2814",
+   "coord": {
+    "lat": 37.517409,
+    "lon": 127.112359,
+    "x": -1337,
+    "z": 195,
+    "dist": 1351
+   },
+   "gates": {
+    "total": 11,
+    "accessible": 2,
+    "file": "OA-13294_20240325_개집표기_extract.csv"
+   }
+  },
+  "H9": {
+   "name": "한성백제",
+   "line": "9호선",
+   "code": "4135",
+   "coord": {
+    "lat": 37.516404,
+    "lon": 127.116503,
+    "x": -971,
+    "z": 306,
+    "dist": 1018
+   },
+   "gates": null
+  },
+  "B5": {
+   "name": "방이",
+   "line": "5호선",
+   "code": "2557",
+   "coord": {
+    "lat": 37.508857,
+    "lon": 127.126133,
+    "x": -122,
+    "z": 1146,
+    "dist": 1152
+   },
+   "gates": {
+    "total": 11,
+    "accessible": 0,
+    "file": "OA-13294_20240325_개집표기_extract.csv"
+   }
+  }
+ },
+ "method": {
+  "window": "20~24시 승차(9호선 순승차)",
+  "quietRule": "올림픽공원역(5+9) 20~24시 승차 ≤ 평일 중앙값×2",
+  "weekdayMedianOlympic": 1107,
+  "surgeRule": "올림픽공원역(5+9) 20~24시 초과승차 ≥ 1,500명",
+  "holidaysNotSeparated": true
+ },
+ "days": 365,
+ "baseline": {
+  "weekday": {
+   "quietDays": 214,
+   "fallbackToAllQuietDays": false,
+   "byStation": {
+    "O5": [
+     145,
+     122.5,
+     83,
+     27
+    ],
+    "O9": [
+     232.5,
+     209.5,
+     159.5,
+     50
+    ],
+    "M8": [
+     325.5,
+     327.5,
+     268,
+     114
+    ],
+    "H9": [
+     107,
+     99,
+     75,
+     25
+    ],
+    "B5": [
+     337,
+     414,
+     434,
+     87.5
+    ]
+   }
+  },
+  "weekend": {
+   "quietDays": 220,
+   "fallbackToAllQuietDays": true,
+   "byStation": {
+    "O5": [
+     144.5,
+     122,
+     82.5,
+     27
+    ],
+    "O9": [
+     233,
+     209.5,
+     158,
+     50
+    ],
+    "M8": [
+     323.5,
+     327,
+     265,
+     114
+    ],
+    "H9": [
+     107,
+     99,
+     75,
+     24
+    ],
+    "B5": [
+     336.5,
+     412.5,
+     431.5,
+     87
+    ]
+   }
+  }
+ },
+ "maxHourlyOlympicBoardings": {
+  "date": "2025-12-20",
+  "hour": "21-22시",
+  "boardings": 10702
+ },
+ "surgeDays": 140,
+ "surgeWeekend": 96,
+ "excessShareByStation": {
+  "O5": 0.239,
+  "O9": 0.736,
+  "M8": 0.011,
+  "H9": 0.007,
+  "B5": 0.008
+ },
+ "surgeExcessMedian": 7175.5,
+ "surgeExcessMax": 14133.5,
+ "surgePeakHourExcessMedian": 4831.25,
+ "surgePeakHourMode": "20-21시",
+ "surge": [
+  {
+   "date": "2025-01-10",
+   "weekend": false,
+   "excessTotal": 4171.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4042.5,
+   "byStation": {
+    "O5": 1506.5,
+    "O9": 2622,
+    "M8": 33,
+    "H9": 6,
+    "B5": 4
+   }
+  },
+  {
+   "date": "2025-01-11",
+   "weekend": true,
+   "excessTotal": 3908.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3888.5,
+   "byStation": {
+    "O5": 1370.5,
+    "O9": 2479,
+    "M8": 55,
+    "H9": 4,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-01-12",
+   "weekend": true,
+   "excessTotal": 3719.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3535.5,
+   "byStation": {
+    "O5": 1181.5,
+    "O9": 2538,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-01-17",
+   "weekend": false,
+   "excessTotal": 4043,
+   "peakHour": "23-24시",
+   "peakHourExcess": 2016.5,
+   "byStation": {
+    "O5": 304,
+    "O9": 3434,
+    "M8": 111.5,
+    "H9": 32,
+    "B5": 161.5
+   }
+  },
+  {
+   "date": "2025-01-18",
+   "weekend": true,
+   "excessTotal": 8295,
+   "peakHour": "21-22시",
+   "peakHourExcess": 6001.5,
+   "byStation": {
+    "O5": 1240,
+    "O9": 6931.5,
+    "M8": 68,
+    "H9": 23,
+    "B5": 32.5
+   }
+  },
+  {
+   "date": "2025-01-19",
+   "weekend": true,
+   "excessTotal": 7051,
+   "peakHour": "20-21시",
+   "peakHourExcess": 6218.5,
+   "byStation": {
+    "O5": 1525.5,
+    "O9": 5512.5,
+    "M8": 0,
+    "H9": 13,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-01-25",
+   "weekend": true,
+   "excessTotal": 8068,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5840.5,
+   "byStation": {
+    "O5": 1369,
+    "O9": 6671.5,
+    "M8": 0,
+    "H9": 17,
+    "B5": 10.5
+   }
+  },
+  {
+   "date": "2025-01-26",
+   "weekend": true,
+   "excessTotal": 2582,
+   "peakHour": "20-21시",
+   "peakHourExcess": 2165.5,
+   "byStation": {
+    "O5": 184.5,
+    "O9": 2397.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-01-31",
+   "weekend": false,
+   "excessTotal": 6473,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4179.5,
+   "byStation": {
+    "O5": 1396,
+    "O9": 5047.5,
+    "M8": 13,
+    "H9": 4,
+    "B5": 12.5
+   }
+  },
+  {
+   "date": "2025-02-01",
+   "weekend": true,
+   "excessTotal": 7447.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3914.5,
+   "byStation": {
+    "O5": 1448,
+    "O9": 5946.5,
+    "M8": 52,
+    "H9": 1,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-02-02",
+   "weekend": true,
+   "excessTotal": 7248.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 4983.5,
+   "byStation": {
+    "O5": 1430,
+    "O9": 5818.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-02-07",
+   "weekend": false,
+   "excessTotal": 4168.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3345.5,
+   "byStation": {
+    "O5": 305,
+    "O9": 3536,
+    "M8": 110,
+    "H9": 12,
+    "B5": 205.5
+   }
+  },
+  {
+   "date": "2025-02-08",
+   "weekend": true,
+   "excessTotal": 6962.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3846.5,
+   "byStation": {
+    "O5": 1719,
+    "O9": 5196.5,
+    "M8": 37,
+    "H9": 10,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-02-09",
+   "weekend": true,
+   "excessTotal": 7036,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5659.5,
+   "byStation": {
+    "O5": 1703.5,
+    "O9": 5332.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-02-14",
+   "weekend": false,
+   "excessTotal": 4410,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3464.5,
+   "byStation": {
+    "O5": 909,
+    "O9": 3150.5,
+    "M8": 117,
+    "H9": 37,
+    "B5": 196.5
+   }
+  },
+  {
+   "date": "2025-02-15",
+   "weekend": true,
+   "excessTotal": 5675.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 2820.5,
+   "byStation": {
+    "O5": 1183,
+    "O9": 4419.5,
+    "M8": 52,
+    "H9": 21,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-02-16",
+   "weekend": true,
+   "excessTotal": 5434.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 2544.5,
+   "byStation": {
+    "O5": 1026,
+    "O9": 4408.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-02-28",
+   "weekend": false,
+   "excessTotal": 9289.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 6188.5,
+   "byStation": {
+    "O5": 2644.5,
+    "O9": 6293.5,
+    "M8": 179,
+    "H9": 51,
+    "B5": 121.5
+   }
+  },
+  {
+   "date": "2025-03-01",
+   "weekend": true,
+   "excessTotal": 11360.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5818.5,
+   "byStation": {
+    "O5": 2518,
+    "O9": 8814.5,
+    "M8": 16,
+    "H9": 12,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-03-02",
+   "weekend": true,
+   "excessTotal": 4154.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3187.5,
+   "byStation": {
+    "O5": 1010,
+    "O9": 3134.5,
+    "M8": 10,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-03-07",
+   "weekend": false,
+   "excessTotal": 7384,
+   "peakHour": "22-23시",
+   "peakHourExcess": 5495.5,
+   "byStation": {
+    "O5": 1691.5,
+    "O9": 5183.5,
+    "M8": 241.5,
+    "H9": 35,
+    "B5": 232.5
+   }
+  },
+  {
+   "date": "2025-03-08",
+   "weekend": true,
+   "excessTotal": 7824.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5535,
+   "byStation": {
+    "O5": 1802,
+    "O9": 5853.5,
+    "M8": 90.5,
+    "H9": 41,
+    "B5": 37.5
+   }
+  },
+  {
+   "date": "2025-03-09",
+   "weekend": true,
+   "excessTotal": 3367,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3048.5,
+   "byStation": {
+    "O5": 840.5,
+    "O9": 2526.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-03-15",
+   "weekend": true,
+   "excessTotal": 9148,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7857,
+   "byStation": {
+    "O5": 2507,
+    "O9": 6403.5,
+    "M8": 137.5,
+    "H9": 43,
+    "B5": 57
+   }
+  },
+  {
+   "date": "2025-03-16",
+   "weekend": true,
+   "excessTotal": 6676,
+   "peakHour": "20-21시",
+   "peakHourExcess": 6268.5,
+   "byStation": {
+    "O5": 2593.5,
+    "O9": 4045.5,
+    "M8": 0,
+    "H9": 37,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-03-21",
+   "weekend": false,
+   "excessTotal": 4346.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 2251.5,
+   "byStation": {
+    "O5": 631.5,
+    "O9": 3197.5,
+    "M8": 194,
+    "H9": 40,
+    "B5": 283.5
+   }
+  },
+  {
+   "date": "2025-03-22",
+   "weekend": true,
+   "excessTotal": 9461,
+   "peakHour": "20-21시",
+   "peakHourExcess": 6427,
+   "byStation": {
+    "O5": 2611,
+    "O9": 6604.5,
+    "M8": 146.5,
+    "H9": 82,
+    "B5": 17
+   }
+  },
+  {
+   "date": "2025-03-23",
+   "weekend": true,
+   "excessTotal": 7170.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5477.5,
+   "byStation": {
+    "O5": 2132,
+    "O9": 5032.5,
+    "M8": 0,
+    "H9": 6,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-03-29",
+   "weekend": true,
+   "excessTotal": 1961,
+   "peakHour": "21-22시",
+   "peakHourExcess": 1474.5,
+   "byStation": {
+    "O5": 321.5,
+    "O9": 1589.5,
+    "M8": 41,
+    "H9": 9,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-03-30",
+   "weekend": true,
+   "excessTotal": 1867,
+   "peakHour": "21-22시",
+   "peakHourExcess": 1290.5,
+   "byStation": {
+    "O5": 344.5,
+    "O9": 1522.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-04-05",
+   "weekend": true,
+   "excessTotal": 7536.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 6417,
+   "byStation": {
+    "O5": 1595,
+    "O9": 5817.5,
+    "M8": 49,
+    "H9": 33,
+    "B5": 42
+   }
+  },
+  {
+   "date": "2025-04-06",
+   "weekend": true,
+   "excessTotal": 2509.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 1886,
+   "byStation": {
+    "O5": 528.5,
+    "O9": 1923.5,
+    "M8": 23.5,
+    "H9": 34,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-04-12",
+   "weekend": true,
+   "excessTotal": 8608.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 7111.5,
+   "byStation": {
+    "O5": 2035,
+    "O9": 6389.5,
+    "M8": 15,
+    "H9": 82,
+    "B5": 87
+   }
+  },
+  {
+   "date": "2025-04-13",
+   "weekend": true,
+   "excessTotal": 2699,
+   "peakHour": "20-21시",
+   "peakHourExcess": 2142.5,
+   "byStation": {
+    "O5": 324.5,
+    "O9": 2369.5,
+    "M8": 0,
+    "H9": 5,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-04-18",
+   "weekend": false,
+   "excessTotal": 6541,
+   "peakHour": "22-23시",
+   "peakHourExcess": 5216.5,
+   "byStation": {
+    "O5": 1745.5,
+    "O9": 4393.5,
+    "M8": 161.5,
+    "H9": 44,
+    "B5": 196.5
+   }
+  },
+  {
+   "date": "2025-04-19",
+   "weekend": true,
+   "excessTotal": 7527,
+   "peakHour": "21-22시",
+   "peakHourExcess": 6425.5,
+   "byStation": {
+    "O5": 1484,
+    "O9": 5984.5,
+    "M8": 10,
+    "H9": 18,
+    "B5": 30.5
+   }
+  },
+  {
+   "date": "2025-04-20",
+   "weekend": true,
+   "excessTotal": 7749.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5215.5,
+   "byStation": {
+    "O5": 1600,
+    "O9": 6127.5,
+    "M8": 0,
+    "H9": 22,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-04-26",
+   "weekend": true,
+   "excessTotal": 3813.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 2494.5,
+   "byStation": {
+    "O5": 664,
+    "O9": 3060.5,
+    "M8": 24,
+    "H9": 65,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-05-02",
+   "weekend": false,
+   "excessTotal": 3007.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 1533.5,
+   "byStation": {
+    "O5": 309.5,
+    "O9": 2625,
+    "M8": 26.5,
+    "H9": 23,
+    "B5": 23.5
+   }
+  },
+  {
+   "date": "2025-05-03",
+   "weekend": true,
+   "excessTotal": 6857,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5080,
+   "byStation": {
+    "O5": 1663,
+    "O9": 5103.5,
+    "M8": 48.5,
+    "H9": 42,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-05-04",
+   "weekend": true,
+   "excessTotal": 2631.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 2253.5,
+   "byStation": {
+    "O5": 417,
+    "O9": 2157.5,
+    "M8": 13,
+    "H9": 44,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-05-05",
+   "weekend": false,
+   "excessTotal": 2323,
+   "peakHour": "20-21시",
+   "peakHourExcess": 1488.5,
+   "byStation": {
+    "O5": 150.5,
+    "O9": 2172.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-05-09",
+   "weekend": false,
+   "excessTotal": 11383,
+   "peakHour": "22-23시",
+   "peakHourExcess": 6454.5,
+   "byStation": {
+    "O5": 3328.5,
+    "O9": 7140.5,
+    "M8": 261.5,
+    "H9": 119,
+    "B5": 533.5
+   }
+  },
+  {
+   "date": "2025-05-10",
+   "weekend": true,
+   "excessTotal": 11394,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7853,
+   "byStation": {
+    "O5": 3609.5,
+    "O9": 7482.5,
+    "M8": 144,
+    "H9": 52,
+    "B5": 106
+   }
+  },
+  {
+   "date": "2025-05-11",
+   "weekend": true,
+   "excessTotal": 10861.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 7080,
+   "byStation": {
+    "O5": 2712,
+    "O9": 8041.5,
+    "M8": 47.5,
+    "H9": 26,
+    "B5": 34.5
+   }
+  },
+  {
+   "date": "2025-05-16",
+   "weekend": false,
+   "excessTotal": 10932,
+   "peakHour": "22-23시",
+   "peakHourExcess": 7333.5,
+   "byStation": {
+    "O5": 3174.5,
+    "O9": 7244.5,
+    "M8": 187.5,
+    "H9": 71,
+    "B5": 254.5
+   }
+  },
+  {
+   "date": "2025-05-17",
+   "weekend": true,
+   "excessTotal": 14133.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 8355,
+   "byStation": {
+    "O5": 3439,
+    "O9": 10361.5,
+    "M8": 119,
+    "H9": 48,
+    "B5": 166
+   }
+  },
+  {
+   "date": "2025-05-18",
+   "weekend": true,
+   "excessTotal": 10208,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7971,
+   "byStation": {
+    "O5": 2512,
+    "O9": 7579.5,
+    "M8": 6,
+    "H9": 57,
+    "B5": 53.5
+   }
+  },
+  {
+   "date": "2025-05-23",
+   "weekend": false,
+   "excessTotal": 9003,
+   "peakHour": "22-23시",
+   "peakHourExcess": 6695.5,
+   "byStation": {
+    "O5": 1991.5,
+    "O9": 6521.5,
+    "M8": 178.5,
+    "H9": 74,
+    "B5": 237.5
+   }
+  },
+  {
+   "date": "2025-05-24",
+   "weekend": true,
+   "excessTotal": 10805.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5679.5,
+   "byStation": {
+    "O5": 2162,
+    "O9": 8477.5,
+    "M8": 102.5,
+    "H9": 45,
+    "B5": 18.5
+   }
+  },
+  {
+   "date": "2025-05-25",
+   "weekend": true,
+   "excessTotal": 8839,
+   "peakHour": "21-22시",
+   "peakHourExcess": 6481.5,
+   "byStation": {
+    "O5": 1746,
+    "O9": 7060.5,
+    "M8": 5.5,
+    "H9": 27,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-05-30",
+   "weekend": false,
+   "excessTotal": 8909.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4092.5,
+   "byStation": {
+    "O5": 1746.5,
+    "O9": 6528.5,
+    "M8": 238,
+    "H9": 106,
+    "B5": 290.5
+   }
+  },
+  {
+   "date": "2025-05-31",
+   "weekend": true,
+   "excessTotal": 8023,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3375.5,
+   "byStation": {
+    "O5": 1463,
+    "O9": 6251.5,
+    "M8": 258.5,
+    "H9": 50,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-06-01",
+   "weekend": true,
+   "excessTotal": 7565.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3651.5,
+   "byStation": {
+    "O5": 1513,
+    "O9": 6027.5,
+    "M8": 0,
+    "H9": 25,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-06-06",
+   "weekend": false,
+   "excessTotal": 3044,
+   "peakHour": "21-22시",
+   "peakHourExcess": 2076.5,
+   "byStation": {
+    "O5": 698.5,
+    "O9": 2148.5,
+    "M8": 113,
+    "H9": 84,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-06-07",
+   "weekend": true,
+   "excessTotal": 13143.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7753,
+   "byStation": {
+    "O5": 3377,
+    "O9": 9487.5,
+    "M8": 105.5,
+    "H9": 125,
+    "B5": 48.5
+   }
+  },
+  {
+   "date": "2025-06-08",
+   "weekend": true,
+   "excessTotal": 5182.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 4094.5,
+   "byStation": {
+    "O5": 1238,
+    "O9": 3944.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-06-13",
+   "weekend": false,
+   "excessTotal": 2438,
+   "peakHour": "22-23시",
+   "peakHourExcess": 1507.5,
+   "byStation": {
+    "O5": 357.5,
+    "O9": 1756.5,
+    "M8": 116.5,
+    "H9": 32,
+    "B5": 175.5
+   }
+  },
+  {
+   "date": "2025-06-14",
+   "weekend": true,
+   "excessTotal": 8414,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4259.5,
+   "byStation": {
+    "O5": 1359,
+    "O9": 6799.5,
+    "M8": 128.5,
+    "H9": 119,
+    "B5": 8
+   }
+  },
+  {
+   "date": "2025-06-15",
+   "weekend": true,
+   "excessTotal": 7180.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3693.5,
+   "byStation": {
+    "O5": 1262,
+    "O9": 5908.5,
+    "M8": 10,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-06-19",
+   "weekend": false,
+   "excessTotal": 8329.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 7251.5,
+   "byStation": {
+    "O5": 2448.5,
+    "O9": 5465.5,
+    "M8": 114,
+    "H9": 48,
+    "B5": 253.5
+   }
+  },
+  {
+   "date": "2025-06-21",
+   "weekend": true,
+   "excessTotal": 4120.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3320.5,
+   "byStation": {
+    "O5": 1097,
+    "O9": 2945.5,
+    "M8": 36,
+    "H9": 19,
+    "B5": 23
+   }
+  },
+  {
+   "date": "2025-06-27",
+   "weekend": false,
+   "excessTotal": 2450.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 1818.5,
+   "byStation": {
+    "O5": 267.5,
+    "O9": 1891.5,
+    "M8": 120,
+    "H9": 57,
+    "B5": 114.5
+   }
+  },
+  {
+   "date": "2025-06-28",
+   "weekend": true,
+   "excessTotal": 7821.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 4446.5,
+   "byStation": {
+    "O5": 1650,
+    "O9": 6095.5,
+    "M8": 47,
+    "H9": 29,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-06-29",
+   "weekend": true,
+   "excessTotal": 6596.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 2485.5,
+   "byStation": {
+    "O5": 1246,
+    "O9": 5350.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-04",
+   "weekend": false,
+   "excessTotal": 8603.5,
+   "peakHour": "23-24시",
+   "peakHourExcess": 5555.5,
+   "byStation": {
+    "O5": 2128.5,
+    "O9": 6253.5,
+    "M8": 152,
+    "H9": 27,
+    "B5": 42.5
+   }
+  },
+  {
+   "date": "2025-07-05",
+   "weekend": true,
+   "excessTotal": 9595.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5469.5,
+   "byStation": {
+    "O5": 2261,
+    "O9": 7146.5,
+    "M8": 115,
+    "H9": 73,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-06",
+   "weekend": true,
+   "excessTotal": 3924.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3094.5,
+   "byStation": {
+    "O5": 771,
+    "O9": 3153.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-11",
+   "weekend": false,
+   "excessTotal": 4714.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3803.5,
+   "byStation": {
+    "O5": 1203.5,
+    "O9": 3336.5,
+    "M8": 120,
+    "H9": 8,
+    "B5": 46.5
+   }
+  },
+  {
+   "date": "2025-07-12",
+   "weekend": true,
+   "excessTotal": 7644.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5469.5,
+   "byStation": {
+    "O5": 1612,
+    "O9": 5947.5,
+    "M8": 28,
+    "H9": 57,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-13",
+   "weekend": true,
+   "excessTotal": 8233.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 6346.5,
+   "byStation": {
+    "O5": 1789,
+    "O9": 6444.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-18",
+   "weekend": false,
+   "excessTotal": 6692,
+   "peakHour": "23-24시",
+   "peakHourExcess": 4793.5,
+   "byStation": {
+    "O5": 1211,
+    "O9": 5105.5,
+    "M8": 136,
+    "H9": 59,
+    "B5": 180.5
+   }
+  },
+  {
+   "date": "2025-07-19",
+   "weekend": true,
+   "excessTotal": 7347,
+   "peakHour": "21-22시",
+   "peakHourExcess": 6446.5,
+   "byStation": {
+    "O5": 1656.5,
+    "O9": 5620.5,
+    "M8": 35,
+    "H9": 35,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-20",
+   "weekend": true,
+   "excessTotal": 2402.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 1503.5,
+   "byStation": {
+    "O5": 344,
+    "O9": 2039.5,
+    "M8": 0,
+    "H9": 19,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-07-25",
+   "weekend": false,
+   "excessTotal": 10253.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 7902.5,
+   "byStation": {
+    "O5": 2295.5,
+    "O9": 7618.5,
+    "M8": 72,
+    "H9": 89,
+    "B5": 178.5
+   }
+  },
+  {
+   "date": "2025-07-26",
+   "weekend": true,
+   "excessTotal": 9970,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7373,
+   "byStation": {
+    "O5": 2676,
+    "O9": 7186.5,
+    "M8": 30,
+    "H9": 73,
+    "B5": 4.5
+   }
+  },
+  {
+   "date": "2025-07-27",
+   "weekend": true,
+   "excessTotal": 9876.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 6860.5,
+   "byStation": {
+    "O5": 2514,
+    "O9": 7338.5,
+    "M8": 0,
+    "H9": 24,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-02",
+   "weekend": true,
+   "excessTotal": 7551.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5502.5,
+   "byStation": {
+    "O5": 1506,
+    "O9": 5925.5,
+    "M8": 0,
+    "H9": 120,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-03",
+   "weekend": true,
+   "excessTotal": 4238,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3290.5,
+   "byStation": {
+    "O5": 1127.5,
+    "O9": 3110.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-08",
+   "weekend": false,
+   "excessTotal": 5728,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4385.5,
+   "byStation": {
+    "O5": 1705,
+    "O9": 3859.5,
+    "M8": 73,
+    "H9": 65,
+    "B5": 25.5
+   }
+  },
+  {
+   "date": "2025-08-09",
+   "weekend": true,
+   "excessTotal": 8089.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5206.5,
+   "byStation": {
+    "O5": 1742,
+    "O9": 6259.5,
+    "M8": 41,
+    "H9": 47,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-10",
+   "weekend": true,
+   "excessTotal": 8002.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 2733.5,
+   "byStation": {
+    "O5": 1664,
+    "O9": 6307.5,
+    "M8": 0,
+    "H9": 31,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-15",
+   "weekend": false,
+   "excessTotal": 4960,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3487.5,
+   "byStation": {
+    "O5": 1287.5,
+    "O9": 3652.5,
+    "M8": 14,
+    "H9": 6,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-16",
+   "weekend": true,
+   "excessTotal": 8381.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5398.5,
+   "byStation": {
+    "O5": 1630,
+    "O9": 6676.5,
+    "M8": 5,
+    "H9": 70,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-17",
+   "weekend": true,
+   "excessTotal": 7522.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 7026.5,
+   "byStation": {
+    "O5": 1439,
+    "O9": 6083.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-22",
+   "weekend": false,
+   "excessTotal": 6090.5,
+   "peakHour": "23-24시",
+   "peakHourExcess": 5499.5,
+   "byStation": {
+    "O5": 1585.5,
+    "O9": 4265.5,
+    "M8": 60,
+    "H9": 33,
+    "B5": 146.5
+   }
+  },
+  {
+   "date": "2025-08-23",
+   "weekend": true,
+   "excessTotal": 7576.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5365.5,
+   "byStation": {
+    "O5": 2030.5,
+    "O9": 5488.5,
+    "M8": 21.5,
+    "H9": 36,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-24",
+   "weekend": true,
+   "excessTotal": 7435.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5229.5,
+   "byStation": {
+    "O5": 1878,
+    "O9": 5553.5,
+    "M8": 0,
+    "H9": 4,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-29",
+   "weekend": false,
+   "excessTotal": 6915,
+   "peakHour": "23-24시",
+   "peakHourExcess": 4261.5,
+   "byStation": {
+    "O5": 2153.5,
+    "O9": 4489.5,
+    "M8": 73.5,
+    "H9": 48,
+    "B5": 150.5
+   }
+  },
+  {
+   "date": "2025-08-30",
+   "weekend": true,
+   "excessTotal": 7126.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5770.5,
+   "byStation": {
+    "O5": 2125,
+    "O9": 4798.5,
+    "M8": 71,
+    "H9": 132,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-08-31",
+   "weekend": true,
+   "excessTotal": 6152,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5361.5,
+   "byStation": {
+    "O5": 2170.5,
+    "O9": 3969.5,
+    "M8": 0,
+    "H9": 12,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-09-06",
+   "weekend": true,
+   "excessTotal": 4823,
+   "peakHour": "21-22시",
+   "peakHourExcess": 2621,
+   "byStation": {
+    "O5": 1378,
+    "O9": 3419.5,
+    "M8": 12,
+    "H9": 9,
+    "B5": 4.5
+   }
+  },
+  {
+   "date": "2025-09-07",
+   "weekend": true,
+   "excessTotal": 2841,
+   "peakHour": "21-22시",
+   "peakHourExcess": 1569.5,
+   "byStation": {
+    "O5": 558.5,
+    "O9": 2278.5,
+    "M8": 0,
+    "H9": 4,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-09-13",
+   "weekend": true,
+   "excessTotal": 8859,
+   "peakHour": "20-21시",
+   "peakHourExcess": 8017.5,
+   "byStation": {
+    "O5": 2414,
+    "O9": 6114.5,
+    "M8": 156.5,
+    "H9": 79,
+    "B5": 95
+   }
+  },
+  {
+   "date": "2025-09-14",
+   "weekend": true,
+   "excessTotal": 2063,
+   "peakHour": "20-21시",
+   "peakHourExcess": 1759.5,
+   "byStation": {
+    "O5": 392.5,
+    "O9": 1658.5,
+    "M8": 0,
+    "H9": 12,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-09-20",
+   "weekend": true,
+   "excessTotal": 5641.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3033.5,
+   "byStation": {
+    "O5": 928,
+    "O9": 4548.5,
+    "M8": 107,
+    "H9": 55,
+    "B5": 3
+   }
+  },
+  {
+   "date": "2025-09-21",
+   "weekend": true,
+   "excessTotal": 6592.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3600.5,
+   "byStation": {
+    "O5": 1187,
+    "O9": 5326.5,
+    "M8": 46,
+    "H9": 33,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-09-26",
+   "weekend": false,
+   "excessTotal": 5352.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3777.5,
+   "byStation": {
+    "O5": 1142.5,
+    "O9": 3617.5,
+    "M8": 365,
+    "H9": 174,
+    "B5": 53.5
+   }
+  },
+  {
+   "date": "2025-09-27",
+   "weekend": true,
+   "excessTotal": 6617,
+   "peakHour": "20-21시",
+   "peakHourExcess": 4154,
+   "byStation": {
+    "O5": 1336,
+    "O9": 4956.5,
+    "M8": 170.5,
+    "H9": 154,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-09-28",
+   "weekend": true,
+   "excessTotal": 2430.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 1671.5,
+   "byStation": {
+    "O5": 616,
+    "O9": 1725.5,
+    "M8": 29,
+    "H9": 60,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-03",
+   "weekend": false,
+   "excessTotal": 7147,
+   "peakHour": "22-23시",
+   "peakHourExcess": 5522.5,
+   "byStation": {
+    "O5": 1895.5,
+    "O9": 5233.5,
+    "M8": 13,
+    "H9": 5,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-04",
+   "weekend": true,
+   "excessTotal": 7242.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 4722.5,
+   "byStation": {
+    "O5": 2234,
+    "O9": 5008.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-05",
+   "weekend": true,
+   "excessTotal": 7568.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5819.5,
+   "byStation": {
+    "O5": 2014,
+    "O9": 5554.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-10",
+   "weekend": false,
+   "excessTotal": 7342,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4754.5,
+   "byStation": {
+    "O5": 2183.5,
+    "O9": 5130,
+    "M8": 2,
+    "H9": 0,
+    "B5": 26.5
+   }
+  },
+  {
+   "date": "2025-10-11",
+   "weekend": true,
+   "excessTotal": 8973.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 7072.5,
+   "byStation": {
+    "O5": 2416,
+    "O9": 6493.5,
+    "M8": 14,
+    "H9": 50,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-12",
+   "weekend": true,
+   "excessTotal": 7401.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 6212.5,
+   "byStation": {
+    "O5": 1713,
+    "O9": 5664.5,
+    "M8": 0,
+    "H9": 24,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-17",
+   "weekend": false,
+   "excessTotal": 2305.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 1462.5,
+   "byStation": {
+    "O5": 247.5,
+    "O9": 1754.5,
+    "M8": 108,
+    "H9": 55,
+    "B5": 140.5
+   }
+  },
+  {
+   "date": "2025-10-18",
+   "weekend": true,
+   "excessTotal": 11225.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 6109.5,
+   "byStation": {
+    "O5": 2008,
+    "O9": 8995.5,
+    "M8": 133,
+    "H9": 84,
+    "B5": 5
+   }
+  },
+  {
+   "date": "2025-10-19",
+   "weekend": true,
+   "excessTotal": 7250.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 3869.5,
+   "byStation": {
+    "O5": 1326,
+    "O9": 5924.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-24",
+   "weekend": false,
+   "excessTotal": 8517,
+   "peakHour": "21-22시",
+   "peakHourExcess": 3689.5,
+   "byStation": {
+    "O5": 2582.5,
+    "O9": 5620.5,
+    "M8": 118.5,
+    "H9": 74,
+    "B5": 121.5
+   }
+  },
+  {
+   "date": "2025-10-25",
+   "weekend": true,
+   "excessTotal": 9442.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 4611.5,
+   "byStation": {
+    "O5": 2614,
+    "O9": 6653.5,
+    "M8": 99,
+    "H9": 76,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-26",
+   "weekend": true,
+   "excessTotal": 8435.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5595.5,
+   "byStation": {
+    "O5": 2394,
+    "O9": 6041.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-10-31",
+   "weekend": false,
+   "excessTotal": 5891.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4731.5,
+   "byStation": {
+    "O5": 1775.5,
+    "O9": 3705.5,
+    "M8": 185,
+    "H9": 115,
+    "B5": 110.5
+   }
+  },
+  {
+   "date": "2025-11-01",
+   "weekend": true,
+   "excessTotal": 7838,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3842.5,
+   "byStation": {
+    "O5": 1829,
+    "O9": 5808.5,
+    "M8": 86,
+    "H9": 109,
+    "B5": 5.5
+   }
+  },
+  {
+   "date": "2025-11-07",
+   "weekend": false,
+   "excessTotal": 2757,
+   "peakHour": "22-23시",
+   "peakHourExcess": 1720.5,
+   "byStation": {
+    "O5": 389,
+    "O9": 2049.5,
+    "M8": 139,
+    "H9": 68,
+    "B5": 111.5
+   }
+  },
+  {
+   "date": "2025-11-08",
+   "weekend": true,
+   "excessTotal": 7973.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3820.5,
+   "byStation": {
+    "O5": 1270,
+    "O9": 6414.5,
+    "M8": 76,
+    "H9": 123,
+    "B5": 90
+   }
+  },
+  {
+   "date": "2025-11-09",
+   "weekend": true,
+   "excessTotal": 4353.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 3851.5,
+   "byStation": {
+    "O5": 1082,
+    "O9": 3133.5,
+    "M8": 0,
+    "H9": 138,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-11-10",
+   "weekend": false,
+   "excessTotal": 4713.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4586.5,
+   "byStation": {
+    "O5": 1187.5,
+    "O9": 3473.5,
+    "M8": 13.5,
+    "H9": 25,
+    "B5": 14
+   }
+  },
+  {
+   "date": "2025-11-13",
+   "weekend": false,
+   "excessTotal": 5018.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 4793.5,
+   "byStation": {
+    "O5": 1587.5,
+    "O9": 3166.5,
+    "M8": 55,
+    "H9": 64,
+    "B5": 145.5
+   }
+  },
+  {
+   "date": "2025-11-14",
+   "weekend": false,
+   "excessTotal": 5494.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 5254.5,
+   "byStation": {
+    "O5": 1420,
+    "O9": 3727.5,
+    "M8": 151.5,
+    "H9": 53,
+    "B5": 142.5
+   }
+  },
+  {
+   "date": "2025-11-15",
+   "weekend": true,
+   "excessTotal": 4365.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 2185,
+   "byStation": {
+    "O5": 678,
+    "O9": 3467.5,
+    "M8": 79.5,
+    "H9": 137,
+    "B5": 3.5
+   }
+  },
+  {
+   "date": "2025-11-16",
+   "weekend": true,
+   "excessTotal": 5250,
+   "peakHour": "20-21시",
+   "peakHourExcess": 4869,
+   "byStation": {
+    "O5": 1082,
+    "O9": 4080.5,
+    "M8": 6.5,
+    "H9": 81,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-11-21",
+   "weekend": false,
+   "excessTotal": 5977,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5128.5,
+   "byStation": {
+    "O5": 1916.5,
+    "O9": 3680.5,
+    "M8": 153.5,
+    "H9": 45,
+    "B5": 181.5
+   }
+  },
+  {
+   "date": "2025-11-22",
+   "weekend": true,
+   "excessTotal": 5725.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5165,
+   "byStation": {
+    "O5": 1754.5,
+    "O9": 3786.5,
+    "M8": 115.5,
+    "H9": 69,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-11-23",
+   "weekend": true,
+   "excessTotal": 5099,
+   "peakHour": "20-21시",
+   "peakHourExcess": 4557.5,
+   "byStation": {
+    "O5": 1371.5,
+    "O9": 3698.5,
+    "M8": 0,
+    "H9": 29,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-11-28",
+   "weekend": false,
+   "excessTotal": 9603.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5505.5,
+   "byStation": {
+    "O5": 2511.5,
+    "O9": 6376.5,
+    "M8": 327,
+    "H9": 73,
+    "B5": 315.5
+   }
+  },
+  {
+   "date": "2025-11-29",
+   "weekend": true,
+   "excessTotal": 6182.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 5201.5,
+   "byStation": {
+    "O5": 1832,
+    "O9": 4094.5,
+    "M8": 118,
+    "H9": 138,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-11-30",
+   "weekend": true,
+   "excessTotal": 4491.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 2648.5,
+   "byStation": {
+    "O5": 1412,
+    "O9": 3079.5,
+    "M8": 0,
+    "H9": 0,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-12-05",
+   "weekend": false,
+   "excessTotal": 7852.5,
+   "peakHour": "23-24시",
+   "peakHourExcess": 6642.5,
+   "byStation": {
+    "O5": 1983.5,
+    "O9": 5271.5,
+    "M8": 316,
+    "H9": 60,
+    "B5": 221.5
+   }
+  },
+  {
+   "date": "2025-12-06",
+   "weekend": true,
+   "excessTotal": 8756,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7771.5,
+   "byStation": {
+    "O5": 2411,
+    "O9": 6022.5,
+    "M8": 224.5,
+    "H9": 98,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-12-07",
+   "weekend": true,
+   "excessTotal": 7759.5,
+   "peakHour": "21-22시",
+   "peakHourExcess": 4175.5,
+   "byStation": {
+    "O5": 1818,
+    "O9": 5928.5,
+    "M8": 0,
+    "H9": 13,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-12-12",
+   "weekend": false,
+   "excessTotal": 2288.5,
+   "peakHour": "23-24시",
+   "peakHourExcess": 1491.5,
+   "byStation": {
+    "O5": 205.5,
+    "O9": 1618.5,
+    "M8": 385,
+    "H9": 65,
+    "B5": 14.5
+   }
+  },
+  {
+   "date": "2025-12-13",
+   "weekend": true,
+   "excessTotal": 8943.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 4906,
+   "byStation": {
+    "O5": 3074,
+    "O9": 5473.5,
+    "M8": 257.5,
+    "H9": 107,
+    "B5": 31.5
+   }
+  },
+  {
+   "date": "2025-12-19",
+   "weekend": false,
+   "excessTotal": 12445.5,
+   "peakHour": "22-23시",
+   "peakHourExcess": 6312.5,
+   "byStation": {
+    "O5": 3283.5,
+    "O9": 8146.5,
+    "M8": 517,
+    "H9": 144,
+    "B5": 354.5
+   }
+  },
+  {
+   "date": "2025-12-20",
+   "weekend": true,
+   "excessTotal": 12845,
+   "peakHour": "21-22시",
+   "peakHourExcess": 10539,
+   "byStation": {
+    "O5": 2982.5,
+    "O9": 9394.5,
+    "M8": 256,
+    "H9": 131,
+    "B5": 81
+   }
+  },
+  {
+   "date": "2025-12-21",
+   "weekend": true,
+   "excessTotal": 10671.5,
+   "peakHour": "20-21시",
+   "peakHourExcess": 7541.5,
+   "byStation": {
+    "O5": 2461,
+    "O9": 8146.5,
+    "M8": 21,
+    "H9": 43,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-12-25",
+   "weekend": false,
+   "excessTotal": 8327,
+   "peakHour": "21-22시",
+   "peakHourExcess": 7053,
+   "byStation": {
+    "O5": 2572.5,
+    "O9": 5711.5,
+    "M8": 35,
+    "H9": 8,
+    "B5": 0
+   }
+  },
+  {
+   "date": "2025-12-26",
+   "weekend": false,
+   "excessTotal": 8504,
+   "peakHour": "23-24시",
+   "peakHourExcess": 5980.5,
+   "byStation": {
+    "O5": 2031,
+    "O9": 6123.5,
+    "M8": 258,
+    "H9": 47,
+    "B5": 44.5
+   }
+  },
+  {
+   "date": "2025-12-27",
+   "weekend": true,
+   "excessTotal": 8440,
+   "peakHour": "21-22시",
+   "peakHourExcess": 5806.5,
+   "byStation": {
+    "O5": 2551,
+    "O9": 5716.5,
+    "M8": 95,
+    "H9": 41,
+    "B5": 36.5
+   }
+  },
+  {
+   "date": "2025-12-28",
+   "weekend": true,
+   "excessTotal": 5865,
+   "peakHour": "21-22시",
+   "peakHourExcess": 4918.5,
+   "byStation": {
+    "O5": 2058.5,
+    "O9": 3797.5,
+    "M8": 0,
+    "H9": 9,
+    "B5": 0
+   }
+  }
+ ]
+}

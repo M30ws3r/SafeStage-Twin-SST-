@@ -1,0 +1,33 @@
+{
+  "name": "safestage-twin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SafeStage Twin (SST) - 공공데이터 융합 디지털 트윈 기반 공연장 사전 안전검증 의사결정 지원 시스템 (프로토타입)",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/server.js",
+    "dev:certs": "node scripts/gen-dev-cert.js",
+    "seed": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/seed.js",
+    "data:fetch": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/fetch-public-data.js",
+    "data:sample": "node scripts/make-synthetic-sample.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"tests/*.test.js\"",
+    "security:check": "node scripts/security-check.js",
+    "sbom": "npx --yes @cyclonedx/cyclonedx-npm@4 --omit dev --output-file sbom.cdx.json",
+    "mfa:enroll": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/enroll-mfa.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.0",
+    "three": "0.187.0",
+    "validator": "13.15.35",
+    "zod": "4.6.7"
+  }
+}
