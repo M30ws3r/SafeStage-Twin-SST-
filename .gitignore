@@ -7,3 +7,5 @@ data/*.sqlite*
 data/*.db
 *.log
 _work/
+Claude outputs/그림5_현실적합도_홀드아웃검증.png
+/Claude outputs
